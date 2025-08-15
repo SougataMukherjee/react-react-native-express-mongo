@@ -1,0 +1,56 @@
+@use "../fonts.scss" as *;
+@use "../global.scss" as *;
+@use "../colors.scss" as *;
+
+.popular-courses {
+  text-align: center;
+  padding: 40px 20px;
+  width: 100%;
+  background-color: $white;
+
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    justify-items: center;
+    @include isTab {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @include isMobile {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .course-card {
+    background-color: $white;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    width: 100%;
+    max-width: 140px;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0;
+      font-weight: 500;
+      font-size: 14px;
+    }
+  }
+}

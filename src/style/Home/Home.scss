@@ -1,0 +1,84 @@
+@use "../fonts.scss" as *;
+@use "../global.scss" as *;
+@use "../colors.scss" as *;
+
+.home-section {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  height: 85vh;
+
+  @include flexbox(center, space-around, column);
+  font-family: $font-open-sans;
+  font-weight: $font-weight-500;
+  .responsive-heading {
+    font-size: 3.75rem;
+    font-weight: $font-weight-700;
+    display: flex;
+    flex-wrap: nowrap;
+    @include isMobile {
+      font-size: clamp(2rem, 7vw, 2.5rem);
+      line-height: 1.3;
+      flex-direction: column;
+      .line-part {
+        display: block;
+        white-space: nowrap;
+      }
+    }
+    @include isTab {
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      line-height: 1.3;
+      flex-direction: column;
+      .line-part {
+        display: block;
+        white-space: nowrap;
+      }
+    }
+  }
+  .gradient-text {
+    font-size: 3.75rem;
+    font-weight: $font-weight-700;
+    margin-top: -3rem;
+    @include gradient-text($bg-accent-1, $bg-accent-2);
+    @include isMobile {
+      font-size: clamp(3rem, 7.5vw, 3.5rem);
+      line-height: 1.3;
+      margin-top: -1rem;
+    }
+    @include isTab {
+      margin-top: -2rem;
+    }
+  }
+  p {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+  .btn {
+    margin: 50px;
+    font-weight: $font-weight-700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    z-index: 9;
+  }
+}
+.home-section-footer {
+  @include flexbox(center, null, column);
+  gap: 6px;
+  margin: 20px 0;
+  font-size: 1rem;
+  span:last-child {
+    @include flexbox(center, space-between);
+  }
+}
+.margin {
+  margin-inline: 40px;
+  @include isTab {
+    margin-inline: 20px;
+  }
+  @include isMobile {
+    margin-inline: 0px;
+  }
+}

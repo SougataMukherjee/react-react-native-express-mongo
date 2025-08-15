@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  height: auto;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 400;
+  margin-left: 70px;
+  margin-right: 70px;
+}
+@media (max-width: 768px) {
+  body {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+#root {
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+.gradient-text {
+  background: linear-gradient(90deg, #00c6ff, #ff6ec4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+[data-slot="dialog-overlay"] {
+  z-index: 9999;
+}
+[data-radix-dialog-content] button[aria-label="Close"] {
+  display: none;
+}

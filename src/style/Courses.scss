@@ -1,0 +1,169 @@
+@use "./global.scss" as *;
+@use "./fonts.scss" as *;
+@use "./colors.scss" as *;
+
+.courses-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: $font-open-sans;
+
+  .page-title {
+    text-transform: capitalize;
+    margin: 30px 0;
+    font-weight: $font-weight-700;
+    .gradient-text {
+      @include gradient-text($bg-accent-1, $bg-accent-2);
+    }
+  }
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  @include isTab {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include isMobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.course-card {
+  background: $white;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  .course-ribbon {
+    position: absolute;
+    top: 15px;
+    right: -30px;
+    width: 120px;
+    padding: 5px 0;
+    background: $youtube-red;
+    color: $white;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 4px $shadow-light;
+    z-index: 1;
+  }
+  .card-image {
+    position: relative;
+    height: 200px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+
+      @include flexbox(null, space-between);
+      background: linear-gradient(to top, $shadow-light, transparent);
+
+      .status-badge {
+        background-color: $bg-success;
+        color: $text-success;
+        font-weight: $font-weight-500;
+      }
+
+      .language-badge {
+        background-color: rgba(255, 255, 255, 0.9);
+      }
+    }
+  }
+
+  .card-content {
+    padding: 1.5rem;
+
+    .course-meta {
+      @include flexbox(null, space-between);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: $text-muted;
+
+      .training-hours {
+        font-weight: $font-weight-600;
+      }
+    }
+
+    .course-title {
+      font-size: 1.3rem;
+      font-weight: $font-weight-600;
+      margin: 0.5rem 0;
+      font-family: $font-open-sans;
+      color: $text-dark;
+    }
+
+    .instructor {
+      color: $text-muted;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      font-family: $font-open-sans;
+    }
+
+    .course-description {
+      color: $text-muted;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      font-family: $font-open-sans;
+    }
+
+    .card-footer {
+      @include flexbox(null, space-between, column);
+      align-items: left;
+      margin-top: 1rem;
+      .price-overline {
+        text-decoration: line-through;
+      }
+      .price {
+        font-weight: $font-weight-700;
+        font-size: 1.1rem;
+        color: $text-deep;
+      }
+
+      .action-buttons-one {
+        gap: 0.75rem;
+        @include flexbox(center, space-around);
+        font-family: $font-open-sans;
+      }
+      .action-buttons-two {
+        @include flexbox(center, center, space-between);
+        margin-top: 20px;
+        .enroll {
+          background-color: $bg-accent-1;
+          color: $white;
+          border: none;
+          outline: none;
+          &:hover {
+            background-color: $bg-hover-1;
+            border: none;
+            outline: none;
+          }
+        }
+        .view-details {
+          @include flexbox(center, center);
+          font-family: $font-open-sans;
+          background-color: transparent;
+          border: none;
+          outline: none;
+          box-shadow: none;
+        }
+      }
+    }
+  }
+}

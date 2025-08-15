@@ -1,0 +1,161 @@
+@use "@/style/global.scss" as *;
+@use "@/style//fonts.scss" as *;
+@use "@/style//colors.scss" as *;
+
+.chatbot-container {
+  position: fixed;
+  bottom: 30px;
+  right: 60px;
+  z-index: 1000;
+}
+
+.chatbot-button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $text-link, $bg-accent-3);
+  color: $white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px $shadow-light;
+  @include flexbox(center, center);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.chatbot-popup {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 350px;
+  max-height: 500px;
+  background: $white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px $shadow-light;
+
+  @include flexbox(null, null, column);
+  overflow: hidden;
+}
+
+.chatbot-header {
+  padding: 15px;
+  background: linear-gradient(135deg, $text-accent, $bg-accent-3);
+  color: $white;
+
+  @include flexbox(center, space-between);
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: $white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: $gray-50;
+}
+
+.message {
+  margin-bottom: 12px;
+  display: flex;
+
+  .message-content {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 18px;
+    line-height: 1.4;
+  }
+}
+
+.user-message {
+  justify-content: flex-end;
+
+  .message-content {
+    background: $text-muted;
+    color: $white;
+    border-bottom-right-radius: 4px;
+  }
+}
+
+.bot-message {
+  justify-content: flex-start;
+
+  .message-content {
+    background: $bg-accent-3;
+    color: $white;
+    border-bottom-left-radius: 4px;
+  }
+}
+
+.quick-queries {
+  padding: 10px;
+  height: 150px;
+  overflow: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: $bg-surface;
+  border-top: 1px solid $border-medium;
+
+  .query-chip {
+    background: $white;
+    border: 1px solid $border-medium;
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background: $text-accent;
+      color: $white;
+      border-color: $text-accent;
+    }
+  }
+}
+
+.chatbot-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid $border-medium;
+
+  input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid $border-medium;
+    border-radius: 20px;
+    outline: none;
+
+    &:focus {
+      border-color: $text-accent;
+    }
+  }
+
+  button {
+    margin-left: 10px;
+    padding: 0 15px;
+    background: $text-accent;
+    color: $white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+
+    &:hover {
+      background: $text-accent;
+    }
+  }
+}
